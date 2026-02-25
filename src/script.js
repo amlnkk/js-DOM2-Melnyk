@@ -5,17 +5,17 @@ const removeLastBtn = document.getElementById("removeLast");
 const reverseBtn = document.getElementById("reverseGallery");
 const shuffleBtn = document.getElementById("shuffleGallery");
 
-let allImages = []; // Масив для збереження елементів <img>
-let page = 1; // Щоб отримувати різні картинки при наступних запитах
+let allImages = []; 
+let page = 1; 
 
-// Функція для отримання картинок з API
+
 async function fetchImages(count = 4) {
   try {
     const response = await fetch(
       `https://picsum.photos/v2/list?page=${page}&limit=${count}`
     );
     const data = await response.json();
-    page++; // Наступна сторінка для нових картинок
+    page++; 
     return data;
   } catch (error) {
     console.error("Помилка при завантаженні картинок:", error);
@@ -23,11 +23,11 @@ async function fetchImages(count = 4) {
   }
 }
 
-// Функція для відображення картинок на сторінці
+
 function renderImages(images) {
   images.forEach((img) => {
     const imageElement = document.createElement("img");
-    // Генеруємо унікальний URL з random, щоб картинки не повторювалися
+   
     imageElement.src = `https://picsum.photos/300/200?random=${
       Date.now() + Math.random()
     }`;
@@ -40,7 +40,7 @@ function renderImages(images) {
 // Початкове завантаження 4 картинок
 fetchImages().then(renderImages);
 
-// Кнопка "Завантажити ще 4 картинки"
+
 loadMoreBtn.addEventListener("click", async () => {
   const newImages = await fetchImages();
   renderImages(newImages);
